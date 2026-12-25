@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Faire un don, Carnet du véhicule</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Soutenir Carnet du véhicule par Wave ou Orange Money. L'application reste gratuite.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/icone.png">
+<style>
+@font-face{font-family:Gabarito;src:url(../polices/gabarito-600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Onest;src:url(../polices/onest.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(../polices/onest-600.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:light;--encre:#14140f;--lime:#a6e22e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--lime);color:var(--encre);font:17px/1.5 Onest,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:40px 20px 56px;display:grid;gap:22px;justify-items:start}
+img{width:64px;border-radius:16px;display:block}
+h1{font:600 clamp(40px,9vw,56px)/1.08 Gabarito,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.gros{font-size:20px}
+.moyen{display:grid;gap:12px;width:100%;background:#fff;border-radius:28px;padding:22px 20px 20px}
+.moyen h2{font:600 20px/1.2 Gabarito,system-ui,sans-serif;margin:0}
+.numero{font:600 clamp(30px,9vw,38px)/1.1 Gabarito,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.bouton{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:10px 26px;border:0;border-radius:99px;background:var(--encre);color:#fff;font:600 18px Onest,system-ui,sans-serif;cursor:pointer;transition:transform .16s ease-out}
+.moyen[hidden],.avis[hidden],.mode[hidden]{display:none}
+.bouton:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--encre);outline-offset:4px}
+.avis{background:#fff;border-radius:18px;padding:14px 18px;width:100%}
+.dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.retour{color:inherit;display:inline-flex;align-items:center;min-height:48px;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.bouton{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <img src="../images/icone.png" alt="">
+  <h1>Faire un don</h1>
+  <p class="gros">Carnet du véhicule est gratuit. Un don aide à payer son fonctionnement.</p>
+  <section class="moyen" data-moyen="wave" hidden><h2>Wave</h2><span class="numero"></span><button class="bouton" type="button">Copier le numéro</button></section>
+  <section class="moyen" data-moyen="orange" hidden><h2>Orange Money</h2><span class="numero"></span><button class="bouton" type="button">Copier le numéro</button></section>
+  <p class="mode" hidden>Copiez le numéro, ouvrez votre application de paiement, puis envoyez la somme de votre choix.</p>
+  <p class="avis">Les dons ne sont pas encore ouverts. Merci d'y avoir pensé.</p>
+  <p>Le don est libre. Il n'ouvre aucune fonction en plus : l'application est la même pour tout le monde.</p>
+  <span class="dit" role="status"></span>
+  <a class="retour" href="../">Voir la page de l'application</a>
+</main>
+<script>
+{
+  // Numéros que l'utilisateur a choisi de rendre publics. Vide : le moyen reste caché.
+  const NUMEROS = { wave: "0171696991", orange: "" };
+  const dit = document.querySelector(".dit");
+  for (const bloc of document.querySelectorAll("[data-moyen]")) {
+    const n = NUMEROS[bloc.dataset.moyen];
+    if (!/^\d{10}$/.test(n)) continue;
+    const texte = bloc.querySelector(".numero"), bouton = bloc.querySelector("button");
+    texte.textContent = n.match(/../g).join("\u00a0");
+    bouton.setAttribute("aria-label", `Copier le numéro ${bloc.querySelector("h2").textContent}`);
+    let retour;
+    bouton.addEventListener("click", async () => {
+      let message = "Numéro copié";
+      try {
+        await navigator.clipboard.writeText(n);
+      } catch {
+        // Copie refusée par le navigateur : le numéro est sélectionné, prêt à copier à la main.
+        getSelection().selectAllChildren(texte);
+        message = "Appuyez longtemps sur le numéro";
+      }
+      bouton.textContent = dit.textContent = message;
+      clearTimeout(retour);
+      retour = setTimeout(() => { bouton.textContent = "Copier le numéro"; dit.textContent = ""; }, 3000);
+    });
+    bloc.hidden = false;
+    document.querySelector(".avis").hidden = true;
+    document.querySelector(".mode").hidden = false;
+  }
+}
+</script>
+</body>
+</html>

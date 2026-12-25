@@ -8,7 +8,7 @@
 <meta name="description" content="Papiers, dépenses et réparations de vos véhicules, dans votre téléphone Android.">
 <meta property="og:title" content="Carnet du véhicule">
 <meta property="og:description" content="Papiers, dépenses et réparations de vos véhicules, dans votre téléphone Android.">
-<meta property="og:image" content="https://caphils.github.io/carnet-du-vehicule/images/icone.png">
+<meta property="og:image" content="https://caphils.github.io/carnet-du-vehicule/images/icone-512.png">
 <link rel="icon" href="images/icone.png">
 <style>
 @font-face{font-family:Gabarito;src:url(polices/gabarito-600.ttf);font-weight:600;font-display:swap}
@@ -43,6 +43,12 @@ main section{padding:84px 0}
 .fait div{display:grid;gap:10px;align-content:start}
 .fait figure{margin:0 0 12px;height:340px;overflow:hidden;border-radius:28px;background:#e6e5de;padding:28px 28px 0}
 .fait p{color:var(--doux)}
+.vente{background:#fff}
+.vente .large{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.vente .mot{display:grid;gap:18px;justify-items:start}
+.vente p{color:var(--doux)}
+.vente figure{margin:0;height:420px;overflow:hidden;border-radius:28px;background:#e6e5de;padding:32px 32px 0;display:flex;justify-content:center}
+.vente .tel{max-width:300px;align-self:start}
 .nuit{background:var(--encre);color:#fff}
 .nuit p{color:var(--clair)}
 ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
@@ -51,12 +57,13 @@ li::before{content:counter(e);grid-row:span 2;width:52px;height:52px;border-radi
 .savoir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}
 .savoir div{display:grid;gap:8px;align-content:start}
 .savoir p{color:var(--doux)}
+.savoir a{color:var(--encre);text-underline-offset:3px}
 .fin{background:var(--lime);padding:64px 0}
 .fin .large{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 @media(max-width:820px){
 header .large{grid-template-columns:1fr;gap:0}.mots{padding:36px 0 32px}
 .duo{height:400px}.duo .tel{width:min(56%,250px)}.duo .tel:first-child{top:56px}.duo .tel:last-child{top:0}
-main section{padding:60px 0}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)}.bouton{width:100%}
+main section{padding:60px 0}.vente .large{grid-template-columns:minmax(0,1fr);gap:32px}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)}.bouton{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.bouton{transition:none}}
 </style>
@@ -73,7 +80,7 @@ main section{padding:60px 0}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)
   </div>
   <div class="duo">
     <img class="tel" src="images/papiers.jpg" width="768" height="1664" alt="Écran des papiers : assurance à renouveler dans 12 jours, visite technique, carte grise et vignette">
-    <img class="tel" src="images/vehicules.jpg" width="768" height="1664" alt="Écran Mes véhicules, avec deux voitures et les dépenses du mois">
+    <img class="tel" src="images/accueil.jpg" width="768" height="1664" alt="Accueil : dépenses du mois, deux voitures et ce qui est à faire bientôt">
   </div>
 </div></header>
 <main>
@@ -85,10 +92,18 @@ main section{padding:60px 0}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)
     <div><figure><img class="tel" src="images/historique.jpg" width="768" height="1664" loading="lazy" alt="Historique des réparations avec une recherche"></figure><h3>Retrouvez une réparation</h3><p>Cherchez par garage, lieu, pièce ou mécanicien, puis partagez un rapport en PDF.</p></div>
   </div>
 </div></section>
+<section class="vente"><div class="large">
+  <div class="mot">
+    <h2>Le jour où vous vendez</h2>
+    <p>Préparez une annonce depuis la fiche du véhicule : photos, prix et date des papiers. Cachez la plaque sur vos photos, puis partagez l'annonce par un lien.</p>
+    <p>La vente est en essai, sur invitation. Le reste de l'application marche sans invitation et sans compte.</p>
+  </div>
+  <figure><img class="tel" src="images/annonce.jpg" width="768" height="1664" loading="lazy" alt="Écran d'une annonce : voiture dessinée, prix demandé et kilométrage"></figure>
+</div></section>
 <section class="nuit" id="installer"><div class="large">
   <h2>Installer en quatre gestes</h2>
   <ol>
-    <li><h3>Téléchargez le fichier</h3><p>Touchez « Télécharger l'application ». Si le téléphone demande une confirmation, acceptez.</p></li>
+    <li><h3>Téléchargez le fichier</h3><p>Touchez « Télécharger l'application ». Votre téléphone peut avertir que ce type de fichier est risqué : il le dit pour toute application hors du Play Store. Touchez encore « Télécharger ».</p></li>
     <li><h3>Ouvrez-le</h3><p>Touchez « Ouvrir » à la fin du téléchargement, ou cherchez le fichier dans « Téléchargements ».</p></li>
     <li><h3>Autorisez l'installation</h3><p>La première fois, Android bloque les applications hors du Play Store. Touchez « Paramètres », puis activez « Autoriser cette source ».</p></li>
     <li><h3>Touchez « Installer »</h3><p>Si Android propose d'analyser l'application, acceptez. Vous pourrez ensuite retirer l'autorisation du geste 3.</p></li>
@@ -97,10 +112,11 @@ main section{padding:60px 0}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)
 <section><div class="large">
   <h2>Bon à savoir</h2>
   <div class="savoir">
-    <div><h3>Vos données restent chez vous</h3><p>Pas de compte à créer. L'application n'a pas accès à Internet : vos photos et vos dépenses restent dans votre téléphone.</p></div>
-    <div><h3>Pensez à la sauvegarde</h3><p>Si le téléphone est perdu ou l'application supprimée, le carnet l'est aussi. Dans « Réglages », créez une sauvegarde et gardez-en une copie ailleurs.</p></div>
-    <div><h3>Mises à jour</h3><p>Elles ne sont pas automatiques. Revenez sur cette page et installez la nouvelle version par-dessus l'ancienne, sans la supprimer.</p></div>
-    <div><h3>iPhone</h3><p>L'application n'existe pas pour iPhone.</p></div>
+    <div><h3>Vos données restent dans votre téléphone</h3><p>Sans compte, vos photos et vos dépenses n'en sortent pas. L'application va sur Internet seulement pour savoir si une nouvelle version existe.</p></div>
+    <div><h3>Copie en ligne, si vous la voulez</h3><p>Elle est facultative, avec un compte sur invitation. Le carnet est chiffré, puis copié en Europe chez Cloudflare. Le service garde la clé : il peut techniquement le rouvrir. Vous pouvez tout effacer.</p></div>
+    <div><h3>Pensez à la sauvegarde</h3><p>Sans copie, si le téléphone est perdu ou l'application supprimée, le carnet l'est aussi. Dans « Réglages », créez une sauvegarde et gardez-en une copie ailleurs.</p></div>
+    <div><h3>Mises à jour</h3><p>L'application vous prévient quand une nouvelle version existe. Installez-la par-dessus l'ancienne, sans la supprimer. Si vous avez la version 0.1.0, revenez une fois sur cette page.</p></div>
+    <div><h3>Gratuit, et iPhone</h3><p>L'application est gratuite. Vous pouvez la <a href="don/">soutenir par un don</a>, sans fonction en plus. Elle n'existe pas pour iPhone.</p></div>
   </div>
 </div></section>
 </main>
