@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet du véhicule</title>
+<meta name="claude:search" content="Page de téléchargement de l'application Android Carnet du véhicule. On y voit les écrans de l'application, un bouton pour télécharger le fichier, et les étapes pour l'installer sur un téléphone. Fond vert vif, blanc et noir.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Papiers, dépenses et réparations de vos véhicules, dans votre téléphone Android.">
+<meta property="og:title" content="Carnet du véhicule">
+<meta property="og:description" content="Papiers, dépenses et réparations de vos véhicules, dans votre téléphone Android.">
+<meta property="og:image" content="https://caphils.github.io/carnet-du-vehicule/images/icone.png">
+<link rel="icon" href="images/icone.png">
+<style>
+@font-face{font-family:Gabarito;src:url(polices/gabarito-600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Onest;src:url(polices/onest.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url(polices/onest-600.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:light;--encre:#14140f;--lime:#a6e22e;--fond:#f4f3ef;--doux:#5f5f56;--clair:#d2d2ca}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:58ch;text-wrap:pretty}
+.large{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--lime);overflow:hidden}
+header .large{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;min-height:min(760px,100svh)}
+.mots{display:grid;gap:22px;justify-items:start;padding:48px 0}
+.mots img{width:64px;border-radius:16px;display:block}
+.mots>p{font-size:20px;max-width:34ch}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border-radius:99px;background:var(--encre);color:#fff;font:600 18px Onest,sans-serif;text-decoration:none;transition:transform .16s ease-out}
+.bouton:active{transform:scale(.97)}
+.bouton:focus-visible,a:focus-visible{outline:3px solid var(--encre);outline-offset:4px}
+.bouton svg{width:22px;flex:none}
+.mots small{font-size:15px}
+.avis{background:#fff;border-radius:18px;padding:14px 18px;font-size:16px}
+.avis:empty{display:none}
+.tel{border:9px solid var(--encre);border-radius:42px;overflow:hidden;background:var(--fond);display:block;width:100%;height:auto}
+.duo{position:relative;align-self:end;height:640px}
+.duo .tel{position:absolute;width:290px}
+.duo .tel:first-child{right:0;top:120px}
+.duo .tel:last-child{left:0;top:40px}
+main section{padding:84px 0}
+.fait{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.fait div{display:grid;gap:10px;align-content:start}
+.fait figure{margin:0 0 12px;height:340px;overflow:hidden;border-radius:28px;background:#e6e5de;padding:28px 28px 0}
+.fait p{color:var(--doux)}
+.nuit{background:var(--encre);color:#fff}
+.nuit p{color:var(--clair)}
+ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+li{counter-increment:e;display:grid;grid-template-rows:auto 1fr;grid-template-columns:52px 1fr;gap:4px 18px}
+li::before{content:counter(e);grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--encre);font:600 24px/52px Gabarito,sans-serif;text-align:center}
+.savoir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:36px}
+.savoir div{display:grid;gap:8px;align-content:start}
+.savoir p{color:var(--doux)}
+.fin{background:var(--lime);padding:64px 0}
+.fin .large{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+@media(max-width:820px){
+header .large{grid-template-columns:1fr;gap:0}.mots{padding:36px 0 32px}
+.duo{height:400px}.duo .tel{width:min(56%,250px)}.duo .tel:first-child{top:56px}.duo .tel:last-child{top:0}
+main section{padding:60px 0}.fait,ol,.savoir{grid-template-columns:minmax(0,1fr)}.bouton{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bouton{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="large">
+  <div class="mots">
+    <img src="images/icone.png" alt="">
+    <h1>Carnet du véhicule</h1>
+    <p>Papiers, dépenses et réparations de vos véhicules, réunis dans votre téléphone.</p>
+    <a class="bouton" data-apk href="#installer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Télécharger l'application</a>
+    <p class="avis" role="status"></p>
+    <small>33 Mo, pour téléphone Android 8 ou plus récent. Gratuit, en version d'essai.</small>
+  </div>
+  <div class="duo">
+    <img class="tel" src="images/papiers.jpg" width="768" height="1664" alt="Écran des papiers : assurance à renouveler dans 12 jours, visite technique, carte grise et vignette">
+    <img class="tel" src="images/vehicules.jpg" width="768" height="1664" alt="Écran Mes véhicules, avec deux voitures et les dépenses du mois">
+  </div>
+</div></header>
+<main>
+<section><div class="large">
+  <h2>Tout ce qui concerne la voiture, au même endroit</h2>
+  <div class="fait">
+    <div><figure><img class="tel" src="images/depense.jpg" width="768" height="1664" loading="lazy" alt="Écran Nouvelle dépense, avec les boutons Dicter et Scanner une facture"></figure><h3>Notez une dépense</h3><p>À la main, à la voix ou en photographiant la facture. Vous vérifiez toujours avant d'enregistrer.</p></div>
+    <div><figure><img class="tel" src="images/papiers.jpg" width="768" height="1664" loading="lazy" alt="Écran des papiers avec leurs dates de fin"></figure><h3>N'oubliez plus une date</h3><p>Assurance, visite technique, vignette, vidange : le téléphone sonne avant la fin.</p></div>
+    <div><figure><img class="tel" src="images/historique.jpg" width="768" height="1664" loading="lazy" alt="Historique des réparations avec une recherche"></figure><h3>Retrouvez une réparation</h3><p>Cherchez par garage, lieu, pièce ou mécanicien, puis partagez un rapport en PDF.</p></div>
+  </div>
+</div></section>
+<section class="nuit" id="installer"><div class="large">
+  <h2>Installer en quatre gestes</h2>
+  <ol>
+    <li><h3>Téléchargez le fichier</h3><p>Touchez « Télécharger l'application ». Si le téléphone demande une confirmation, acceptez.</p></li>
+    <li><h3>Ouvrez-le</h3><p>Touchez « Ouvrir » à la fin du téléchargement, ou cherchez le fichier dans « Téléchargements ».</p></li>
+    <li><h3>Autorisez l'installation</h3><p>La première fois, Android bloque les applications hors du Play Store. Touchez « Paramètres », puis activez « Autoriser cette source ».</p></li>
+    <li><h3>Touchez « Installer »</h3><p>Si Android propose d'analyser l'application, acceptez. Vous pourrez ensuite retirer l'autorisation du geste 3.</p></li>
+  </ol>
+</div></section>
+<section><div class="large">
+  <h2>Bon à savoir</h2>
+  <div class="savoir">
+    <div><h3>Vos données restent chez vous</h3><p>Pas de compte à créer. L'application n'a pas accès à Internet : vos photos et vos dépenses restent dans votre téléphone.</p></div>
+    <div><h3>Pensez à la sauvegarde</h3><p>Si le téléphone est perdu ou l'application supprimée, le carnet l'est aussi. Dans « Réglages », créez une sauvegarde et gardez-en une copie ailleurs.</p></div>
+    <div><h3>Mises à jour</h3><p>Elles ne sont pas automatiques. Revenez sur cette page et installez la nouvelle version par-dessus l'ancienne, sans la supprimer.</p></div>
+    <div><h3>iPhone</h3><p>L'application n'existe pas pour iPhone.</p></div>
+  </div>
+</div></section>
+</main>
+<div class="fin"><div class="large"><h2>Prêt à commencer ?</h2><a class="bouton" data-apk href="#installer">Télécharger l'application</a></div></div>
+<script>
+{
+  // Toujours la dernière version publiée.
+  const LIEN = "https://github.com/caphils/carnet-du-vehicule/releases/latest/download/carnet-du-vehicule.apk";
+  const avis = document.querySelector(".avis");
+  const ua = navigator.userAgent;
+  const dire = t => { avis.textContent = t; };
+  if (/iPhone|iPad/.test(ua)) dire("Vous êtes sur un iPhone ou un iPad : l'application ne marche que sur Android.");
+  else if (!/Android/.test(ua)) dire("Ouvrez cette page sur votre téléphone Android pour installer l'application.");
+  for (const b of document.querySelectorAll("[data-apk]")) {
+    if (LIEN) b.href = LIEN;
+    else b.addEventListener("click", e => {
+      e.preventDefault();
+      dire("Ceci est un aperçu : le téléchargement n'est pas encore ouvert.");
+      avis.scrollIntoView({ block: "center" });
+    });
+  }
+}
+</script>
+</body>
+</html>
